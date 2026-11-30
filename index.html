@@ -119,6 +119,7 @@ section{scroll-margin-top:6.5rem}
 .frame>*:not(.bgv){position:relative;z-index:2}
 .frame::before{z-index:1}
 .more{margin:1.5rem 0 0}
+.vplay{position:absolute;right:1rem;bottom:1rem;z-index:3;border:0;border-radius:2rem;padding:.5rem 1rem;background:var(--frame-acc);color:#0A141C;font:600 .9rem var(--body);cursor:pointer}
 .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -256,11 +257,18 @@ section{scroll-margin-top:6.5rem}
 <script>
 (function(){
   var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,v=document.querySelector('.bgv');
+  function tryPlay(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(showBtn)}
+  function showBtn(){
+    if(document.querySelector('.vplay'))return;
+    var b=document.createElement('button');b.type='button';b.className='vplay';
+    b.textContent=document.documentElement.lang==='ar'?'تشغيل':'Play';
+    b.onclick=function(){v.play();b.remove()};v.parentNode.appendChild(b);
+  }
   if(v){
     var sd=navigator.connection&&navigator.connection.saveData;
     if(rm||sd){v.removeAttribute('autoplay');v.pause()}
     else if('IntersectionObserver' in window){new IntersectionObserver(function(e){
-      e.forEach(function(x){if(x.isIntersecting){var q=v.play();if(q&&q.catch)q.catch(function(){})}else v.pause()})
+      e.forEach(function(x){if(x.isIntersecting)tryPlay();else v.pause()})
     },{threshold:.1}).observe(v)}
   }
   var els=document.querySelectorAll('.stats>div,.clients,section h2,.filters,.card,.tl li,.skills>div,.more,#f');
