@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -112,6 +113,14 @@ footer{padding-bottom:5rem}
 section{scroll-margin-top:6.5rem}
 @media(min-width:48rem){nav .wrap{flex-wrap:nowrap}nav .links{order:2;width:auto;gap:1.5rem}nav .tools{order:3}.card.wide[data-v]{grid-column:span 2}}
 @media(max-width:40rem){.frame{aspect-ratio:auto;min-height:15rem;padding:1rem}.frame h1{font-size:clamp(2.3rem,12.5vw,4rem)}.stats{gap:.6rem}.stats span{font-size:.8rem}.cta .btn{flex:1 1 100%;text-align:center}section{padding:3rem 0}.wa{padding:.6rem .9rem;font-size:.9rem}}
+
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,14,22,.9),rgba(6,14,22,.5) 55%,rgba(6,14,22,.65));pointer-events:none}
+.frame>*:not(.bgv){position:relative;z-index:2}
+.frame::before{z-index:1}
+.more{margin:1.5rem 0 0}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -119,7 +128,7 @@ section{scroll-margin-top:6.5rem}
 <nav><div class="wrap"><b>Mina Zakher</b><div class="tools"><a href="#" id="theme" aria-label="Toggle light or dark theme">Theme</a><a href="#" id="lang" lang="ar" aria-label="Switch language">العربية</a></div><div class="links"><a href="#work">Work</a><a href="#path">Career</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 
 <header class="hero"><div class="wrap">
-<div class="frame" role="img" aria-label="Film frame titled Mina Zakher, Creative Director">
+<div class="frame" role="img" aria-label="Film frame titled Mina Zakher, Creative Director"><video class="bgv" autoplay muted loop playsinline preload="metadata" poster="cover.jpg" aria-hidden="true"><source src="cover.mp4" type="video/mp4"></video>
 <div class="hud"><span class="rec">REC · Dubai</span><span id="tc">00:00:00:00</span></div>
 <div><h1>Mina Zakher</h1><p class="role">Creative Director · Filmmaker · Cinematographer</p></div>
 </div>
@@ -145,7 +154,7 @@ section{scroll-margin-top:6.5rem}
 <div class="card" data-c="film" data-v="1090553596"><button class="play" type="button" aria-label="Play: Teaser"><i></i></button><div class="cap"><small>Teaser trailer</small><h3>Teaser</h3><p>A teaser trailer.</p></div></div>
 <div class="card" data-c="campaign" data-v="1090557300"><button class="play" type="button" aria-label="Play: Billboard film"><i></i></button><div class="cap"><small>Billboard</small><h3>Billboard film</h3><p>Shown on large-format digital billboards.</p></div></div>
 <a class="card ig" data-c="content" href="https://www.instagram.com/radiantstudio7" target="_blank" rel="noopener"><small>Social and screens</small><h3>High-volume content</h3><p>Social video and large-format digital screen content for Faze Group.</p></a>
-</div></div></section>
+</div><p class="more"><a class="btn ghost" href="https://www.behance.net/minamiza" target="_blank" rel="noopener">See more projects on Behance</a></p></div></section>
 
 <section id="path" style="padding-top:1rem"><div class="wrap"><h2>Career</h2>
 <ol class="tl">
@@ -196,7 +205,7 @@ section{scroll-margin-top:6.5rem}
     var body='Hi Mina,\n\nI’m '+v('n')+'. Project: '+v('t')+'.\nTimeline: '+v('d')+'\n\n'+v('m');
     var ar=document.documentElement.lang==='ar';if(ar)body='مرحبًا مينا،\n\nأنا '+v('n')+'. نوع المشروع: '+v('t')+'.\nالجدول الزمني: '+v('d')+'\n\n'+v('m');
     location.href='mailto:mizaramses@gmail.com?subject='+encodeURIComponent((ar?'استفسار عن مشروع: ':'Project inquiry: ')+v('t'))+'&body='+encodeURIComponent(body)});
-  var AR={"Work":"الأعمال","Career":"المسيرة","Skills":"المهارات","Contact":"تواصل","Theme":"المظهر","Mina Zakher":"مينا زاخر","REC · Dubai":"REC · دبي","Creative Director · Filmmaker · Cinematographer":"مدير إبداعي · صانع أفلام · مدير تصوير","I turn briefs into films people finish watching. Thirteen years across advertising, branded content, documentary and luxury wedding films, from concept and script to the last color grade.":"أحوّل الأفكار إلى أفلام يتابعها الناس حتى النهاية. ثلاثة عشر عامًا في الإعلان والمحتوى التجاري والأفلام الوثائقية وأفلام الأعراس الفاخرة، من الفكرة والسيناريو حتى التلوين الأخير.","Download resume (PDF)":"تحميل السيرة الذاتية (PDF)","Watch the featured film":"شاهد الفيلم المميز","Start a project":"ابدأ مشروعًا","Creative Director at Faze Group, Dubai. Lecturer at Ahram Canadian University. Founder of Radiant Studio.":"مدير إبداعي في فيز جروب بدبي. محاضر في جامعة الأهرام الكندية. مؤسس راديانت ستوديو.","years in film and visual craft":"سنة في صناعة الأفلام والصورة","ad assets delivered in about 8 months":"مادة إعلانية خلال نحو 8 أشهر","short-form campaigns":"حملة فيديو قصير","Trusted by":"عملاء وشركاء","Selected work":"أعمال مختارة","All":"الكل","Film":"أفلام","Campaigns":"حملات","Content":"محتوى","Short documentary":"فيلم وثائقي قصير","The Final Move":"The Final Move","Creative direction, visual storytelling and film production.":"إخراج إبداعي وسرد بصري وإنتاج سينمائي.","A short documentary.":"فيلم وثائقي قصير.","Advertisement":"إعلان","Shown at The Yard Mall, New Cairo, for months.":"يُعرض في ذا يارد مول بالقاهرة الجديدة منذ شهور.","Shown in Masr El Gedida, Cairo, for about 4 years. Thousands of viewers a day.":"يُعرض في مصر الجديدة بالقاهرة منذ نحو 4 سنوات، ويشاهده آلاف الأشخاص يوميًا.","Teaser trailer":"إعلان تشويقي","Teaser":"تيزر","A teaser trailer.":"إعلان تشويقي.","Billboard":"لوحة إعلانية","Billboard film":"فيلم اللوحة الإعلانية","Shown on large-format digital billboards.":"يُعرض على اللوحات الإعلانية الرقمية الكبيرة.","Social and screens":"سوشيال والشاشات","High-volume content":"محتوى بكميات كبيرة","Social video and large-format digital screen content for Faze Group.":"فيديو للسوشيال ميديا ومحتوى للشاشات الرقمية الكبيرة لصالح فيز جروب.","2025 – present · Dubai":"2025 – الآن · دبي","2025 – present · Cairo":"2025 – الآن · القاهرة","2025 – present · Dubai & Abu Dhabi":"2025 – الآن · دبي وأبوظبي","2015 – present · Egypt":"2015 – الآن · مصر","2016 – 2019 · Egypt":"2016 – 2019 · مصر","Creative Director / Filmmaker, Faze Group":"مدير إبداعي / صانع أفلام، فيز جروب","Leads concepts, scripts, treatments and production across healthcare, tech, fashion, media and digital screens.":"يقود الأفكار والسيناريوهات والمعالجات البصرية والإنتاج في الرعاية الصحية والتقنية والأزياء والإعلام والشاشات الرقمية.","Lecturer, Ahram Canadian University":"محاضر، جامعة الأهرام الكندية","Teaches photography, video editing and advertising filmmaking through project-based learning.":"يدرّس التصوير والمونتاج وصناعة الأفلام الإعلانية بالتعلّم القائم على المشاريع.","Freelance Director / Cinematographer":"مخرج / مدير تصوير مستقل","Luxury wedding films, jewelry advertising and commercial content.":"أفلام أعراس فاخرة وإعلانات مجوهرات ومحتوى تجاري.","Founder, Radiant Studio":"مؤسس، راديانت ستوديو","100+ short-form campaigns, plus documentary, branded content and photography.":"أكثر من 100 حملة فيديو قصير، إضافة إلى الوثائقي والمحتوى التجاري والتصوير.","Director of Photography, TV and media":"مدير تصوير، التلفزيون والإعلام","Al-Nahar TV, CPC, Al-Assema, Al-Qahera w El Nas, XYZ and Najj Studios.":"النهار، CPC، العاصمة، القاهرة والناس، XYZ ونجّ ستوديوز.","Craft and tools":"الحرفة والأدوات","Direction":"الإخراج","Creative direction, scriptwriting, storyboards, visual treatments, production planning.":"إخراج إبداعي، كتابة سيناريو، ستوري بورد، معالجات بصرية، تخطيط الإنتاج.","Camera":"الكاميرا","ARRI, Sony, Canon, Blackmagic, gimbals, drone, LED lighting.":"ARRI وSony وCanon وBlackmagic، جيمبل، درون، إضاءة LED.","Post":"ما بعد الإنتاج","Premiere Pro, After Effects, DaVinci Resolve, Photoshop, Lightroom, Audition.":"Premiere Pro وAfter Effects وDaVinci Resolve وPhotoshop وLightroom وAudition.","Education":"التعليم","B.A. Mass Communication, Ahram Canadian University. Diploma in Film and Video Production. Adobe certified.":"بكالوريوس إعلام، جامعة الأهرام الكندية. دبلومة إنتاج الأفلام والفيديو. شهادات Adobe.","Tell me what you’re making. The message opens in your email app, ready to send.":"أخبرني بما تصنعه. ستفتح الرسالة في تطبيق البريد جاهزة للإرسال.","Your name":"اسمك","Project type":"نوع المشروع","Timeline":"الجدول الزمني","Details":"التفاصيل","Brand or ad film":"فيلم إعلاني أو لعلامة تجارية","Social and short-form content":"محتوى سوشيال وفيديو قصير","Wedding film":"فيلم زفاف","Documentary":"وثائقي","Teaching or workshop":"تدريس أو ورشة عمل","Send by email":"أرسل بالبريد","Message on WhatsApp":"راسلني على واتساب","WhatsApp":"واتساب","© 2026 Mina Zakher ·":"© 2026 مينا زاخر ·"};
+  var AR={"Work":"الأعمال","Career":"المسيرة","Skills":"المهارات","Contact":"تواصل","Theme":"المظهر","Mina Zakher":"مينا زاخر","REC · Dubai":"REC · دبي","Creative Director · Filmmaker · Cinematographer":"مدير إبداعي · صانع أفلام · مدير تصوير","I turn briefs into films people finish watching. Thirteen years across advertising, branded content, documentary and luxury wedding films, from concept and script to the last color grade.":"أحوّل الأفكار إلى أفلام يتابعها الناس حتى النهاية. ثلاثة عشر عامًا في الإعلان والمحتوى التجاري والأفلام الوثائقية وأفلام الأعراس الفاخرة، من الفكرة والسيناريو حتى التلوين الأخير.","See more projects on Behance":"شاهد المزيد من المشاريع على Behance","Download resume (PDF)":"تحميل السيرة الذاتية (PDF)","Watch the featured film":"شاهد الفيلم المميز","Start a project":"ابدأ مشروعًا","Creative Director at Faze Group, Dubai. Lecturer at Ahram Canadian University. Founder of Radiant Studio.":"مدير إبداعي في فيز جروب بدبي. محاضر في جامعة الأهرام الكندية. مؤسس راديانت ستوديو.","years in film and visual craft":"سنة في صناعة الأفلام والصورة","ad assets delivered in about 8 months":"مادة إعلانية خلال نحو 8 أشهر","short-form campaigns":"حملة فيديو قصير","Trusted by":"عملاء وشركاء","Selected work":"أعمال مختارة","All":"الكل","Film":"أفلام","Campaigns":"حملات","Content":"محتوى","Short documentary":"فيلم وثائقي قصير","The Final Move":"The Final Move","Creative direction, visual storytelling and film production.":"إخراج إبداعي وسرد بصري وإنتاج سينمائي.","A short documentary.":"فيلم وثائقي قصير.","Advertisement":"إعلان","Shown at The Yard Mall, New Cairo, for months.":"يُعرض في ذا يارد مول بالقاهرة الجديدة منذ شهور.","Shown in Masr El Gedida, Cairo, for about 4 years. Thousands of viewers a day.":"يُعرض في مصر الجديدة بالقاهرة منذ نحو 4 سنوات، ويشاهده آلاف الأشخاص يوميًا.","Teaser trailer":"إعلان تشويقي","Teaser":"تيزر","A teaser trailer.":"إعلان تشويقي.","Billboard":"لوحة إعلانية","Billboard film":"فيلم اللوحة الإعلانية","Shown on large-format digital billboards.":"يُعرض على اللوحات الإعلانية الرقمية الكبيرة.","Social and screens":"سوشيال والشاشات","High-volume content":"محتوى بكميات كبيرة","Social video and large-format digital screen content for Faze Group.":"فيديو للسوشيال ميديا ومحتوى للشاشات الرقمية الكبيرة لصالح فيز جروب.","2025 – present · Dubai":"2025 – الآن · دبي","2025 – present · Cairo":"2025 – الآن · القاهرة","2025 – present · Dubai & Abu Dhabi":"2025 – الآن · دبي وأبوظبي","2015 – present · Egypt":"2015 – الآن · مصر","2016 – 2019 · Egypt":"2016 – 2019 · مصر","Creative Director / Filmmaker, Faze Group":"مدير إبداعي / صانع أفلام، فيز جروب","Leads concepts, scripts, treatments and production across healthcare, tech, fashion, media and digital screens.":"يقود الأفكار والسيناريوهات والمعالجات البصرية والإنتاج في الرعاية الصحية والتقنية والأزياء والإعلام والشاشات الرقمية.","Lecturer, Ahram Canadian University":"محاضر، جامعة الأهرام الكندية","Teaches photography, video editing and advertising filmmaking through project-based learning.":"يدرّس التصوير والمونتاج وصناعة الأفلام الإعلانية بالتعلّم القائم على المشاريع.","Freelance Director / Cinematographer":"مخرج / مدير تصوير مستقل","Luxury wedding films, jewelry advertising and commercial content.":"أفلام أعراس فاخرة وإعلانات مجوهرات ومحتوى تجاري.","Founder, Radiant Studio":"مؤسس، راديانت ستوديو","100+ short-form campaigns, plus documentary, branded content and photography.":"أكثر من 100 حملة فيديو قصير، إضافة إلى الوثائقي والمحتوى التجاري والتصوير.","Director of Photography, TV and media":"مدير تصوير، التلفزيون والإعلام","Al-Nahar TV, CPC, Al-Assema, Al-Qahera w El Nas, XYZ and Najj Studios.":"النهار، CPC، العاصمة، القاهرة والناس، XYZ ونجّ ستوديوز.","Craft and tools":"الحرفة والأدوات","Direction":"الإخراج","Creative direction, scriptwriting, storyboards, visual treatments, production planning.":"إخراج إبداعي، كتابة سيناريو، ستوري بورد، معالجات بصرية، تخطيط الإنتاج.","Camera":"الكاميرا","ARRI, Sony, Canon, Blackmagic, gimbals, drone, LED lighting.":"ARRI وSony وCanon وBlackmagic، جيمبل، درون، إضاءة LED.","Post":"ما بعد الإنتاج","Premiere Pro, After Effects, DaVinci Resolve, Photoshop, Lightroom, Audition.":"Premiere Pro وAfter Effects وDaVinci Resolve وPhotoshop وLightroom وAudition.","Education":"التعليم","B.A. Mass Communication, Ahram Canadian University. Diploma in Film and Video Production. Adobe certified.":"بكالوريوس إعلام، جامعة الأهرام الكندية. دبلومة إنتاج الأفلام والفيديو. شهادات Adobe.","Tell me what you’re making. The message opens in your email app, ready to send.":"أخبرني بما تصنعه. ستفتح الرسالة في تطبيق البريد جاهزة للإرسال.","Your name":"اسمك","Project type":"نوع المشروع","Timeline":"الجدول الزمني","Details":"التفاصيل","Brand or ad film":"فيلم إعلاني أو لعلامة تجارية","Social and short-form content":"محتوى سوشيال وفيديو قصير","Wedding film":"فيلم زفاف","Documentary":"وثائقي","Teaching or workshop":"تدريس أو ورشة عمل","Send by email":"أرسل بالبريد","Message on WhatsApp":"راسلني على واتساب","WhatsApp":"واتساب","© 2026 Mina Zakher ·":"© 2026 مينا زاخر ·"};
   function setLang(l){
     var r=document.documentElement,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,ar=l==='ar';
     r.lang=l;r.dir=ar?'rtl':'ltr';
@@ -228,6 +237,37 @@ section{scroll-margin-top:6.5rem}
       c.appendChild(i);c.classList.add('on');
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var map={film:'film',campaigns:'campaign',content:'content',work:'all'},rev={all:'work',film:'film',campaign:'campaigns',content:'content'};
+  function route(){
+    var f=map[location.hash.slice(1)];if(!f)return;
+    var b=document.querySelector('.filters button[data-f="'+f+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();
+    var w=document.getElementById('work');if(w)w.scrollIntoView();
+  }
+  document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+    var h=rev[b.dataset.f];if(location.hash.slice(1)!==h&&history.replaceState)history.replaceState(null,'','#'+h);
+  })});
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,v=document.querySelector('.bgv');
+  if(v){
+    var sd=navigator.connection&&navigator.connection.saveData;
+    if(rm||sd){v.removeAttribute('autoplay');v.pause()}
+    else if('IntersectionObserver' in window){new IntersectionObserver(function(e){
+      e.forEach(function(x){if(x.isIntersecting){var q=v.play();if(q&&q.catch)q.catch(function(){})}else v.pause()})
+    },{threshold:.1}).observe(v)}
+  }
+  var els=document.querySelectorAll('.stats>div,.clients,section h2,.filters,.card,.tl li,.skills>div,.more,#f');
+  els.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=((i%4)*80)+'ms'});
+  if(rm||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return}
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
