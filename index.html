@@ -1,22 +1,141 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mina Zakher — Creative Director in Dubai</title>
   <style>
-    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-    h1 { margin-bottom: 5px; }
-    .subtitle { color: #666; margin-top: 0; }
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5a93c;
+      --border: #262b36;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 20px 64px;
+    }
+    .container { max-width: 760px; margin: 0 auto; }
+    .tag {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 2.15rem; line-height: 1.18; margin-bottom: 10px; }
+    .role { color: var(--muted); font-size: 1.05rem; margin-bottom: 18px; }
+    .bio { color: #d1d5db; margin-bottom: 24px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .btn {
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+    }
+    .btn.primary { background: var(--accent); color: #111; border-color: var(--accent); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.35rem; color: var(--accent); }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+    h2 { font-size: 1.25rem; margin-bottom: 14px; }
+    .grid { display: grid; gap: 14px; margin-bottom: 36px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 10px; }
+    .card a { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    .contact {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .contact p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+    .contact a { color: var(--text); }
+    @media (max-width: 560px) {
+      .stats { grid-template-columns: 1fr; }
+      h1 { font-size: 1.8rem; }
+    }
   </style>
 </head>
 <body>
-  <h1>Hi, I'm [Your Name]</h1>
-  <p class="subtitle">Welcome to my portfolio.</p>
-  <h2>What I Do</h2>
-  <ul>
-    <li>Project or Skill One</li>
-    <li>Project or Skill Two</li>
-  </ul>
-  <p>Contact: your@email.com</p>
+  <div class="container">
+    <span class="tag">Dubai, UAE</span>
+    <h1>Mina Zakher</h1>
+    <p class="role">Creative Director · Cinematography · Photography · Videography · Content Creation</p>
+    <p class="bio">
+      Creative Director in Dubai with 13+ years of hands-on background in cinematography,
+      photography, videography, and content creation. Turning concepts and campaigns into
+      high-impact visual stories across advertising, branded content, digital platforms, and
+      large-format screens.
+    </p>
+
+    <div class="btn-row">
+      <a class="btn primary" href="https://vimeo.com/user194947665" target="_blank">Watch Showreel (Vimeo)</a>
+      <a class="btn" href="https://www.behance.net/minamiza" target="_blank">Behance</a>
+      <a class="btn" href="https://www.instagram.com/radiantstudio7" target="_blank">Instagram</a>
+      <a class="btn" href="https://www.linkedin.com/in/mina-zakher-3b7498213" target="_blank">LinkedIn</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>13+ Years</strong><span>Visual &amp; Film Craft</span></div>
+      <div class="stat"><strong>800+ Assets</strong><span>Delivered in ~8 Mos</span></div>
+      <div class="stat"><strong>100+ Campaigns</strong><span>Short-Form &amp; Content</span></div>
+    </div>
+
+    <h2>What I Bring as Creative Director</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Creative Direction &amp; Campaign Execution</h3>
+        <p>From concept, script, and visual treatment to on-set direction and final delivery across healthcare, tech, fashion, luxury, and commercial brands in Dubai and beyond.</p>
+        <a href="https://www.behance.net/minamiza" target="_blank">Explore Behance Work →</a>
+      </div>
+      <div class="card">
+        <h3>Cinematography, Photography &amp; Videography</h3>
+        <p>Hands-on camera, lighting, and visual composition background—bridging creative direction with real production craft so briefs translate cleanly on set.</p>
+        <a href="https://vimeo.com/user194947665" target="_blank">Watch Films on Vimeo →</a>
+      </div>
+      <div class="card">
+        <h3>High-Volume Content Creation</h3>
+        <p>Short-form video, social campaigns, branded storytelling, and digital screen content built for consistency, speed, and audience engagement.</p>
+        <a href="https://www.instagram.com/radiantstudio7" target="_blank">See Content on Instagram →</a>
+      </div>
+    </div>
+
+    <div class="contact">
+      <h2>Work Together in Dubai</h2>
+      <p>Email: <a href="mailto:mizaramses@gmail.com">mizaramses@gmail.com</a></p>
+      <p>Phone / WhatsApp: <a href="tel:+971561289711">+971 56 128 9711</a></p>
+    </div>
+  </div>
 </body>
 </html>
