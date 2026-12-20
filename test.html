@@ -1,0 +1,916 @@
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mina Zakher — Creative Director &amp; Filmmaker | Dubai</title>
+  <meta name="description" content="Creative Director, Filmmaker &amp; Cinematographer in Dubai with 13+ years across luxury commercial campaigns, fashion, branded content, and documentary storytelling.">
+
+  <!-- Tab Icon (Favicon), Home Screen App Icon & PWA Manifest -->
+  <link rel="icon" type="image/jpeg" href="130767.jpg">
+  <link rel="apple-touch-icon" href="130767.jpg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#09090B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mina Zakher">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            surface: '#111115',
+            inkDark: '#F4F4F5',
+            inkLight: '#09090B',
+            gold: '#D4AF37',
+            muted: '#A1A1AA'
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Syne (Display), Inter (Body), Cairo (Arabic RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Arabic RTL Font Override */
+    html[dir="rtl"] body,
+    html[dir="rtl"] .font-display {
+      font-family: 'Cairo', 'Inter', sans-serif !important;
+      letter-spacing: 0 !important;
+    }
+
+    /* Subtle Film Grain Texture */
+    .film-grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Animated Ambient Glow Fallback Behind Hero Video */
+    @keyframes auraDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+      50% { transform: translate(3%, -3%) scale(1.12); opacity: 0.7; }
+    }
+    .aura {
+      animation: auraDrift 14s ease-in-out infinite;
+    }
+
+    /* Infinite Gold-Accented Marquee Strip */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    html[dir="rtl"] .marquee-track {
+      animation-direction: reverse;
+    }
+
+    /* Modal Slide-Up Entrance */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-enter {
+      animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+  </style>
+</head>
+<body class="bg-[#F4F4F5] text-inkLight dark:bg-obsidian dark:text-inkDark transition-colors duration-300 antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
+
+  <!-- Subtle Film Grain Overlay -->
+  <div class="film-grain"></div>
+
+  <!-- =========================================================
+       MINIMAL FLOATING GLASS NAVBAR
+       ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-5 h-16 rounded-full bg-white/85 dark:bg-surface/85 backdrop-blur-xl border border-black/10 dark:border-white/10 shadow-2xl pointer-events-auto">
+
+      <!-- Avatar Button (Opens Meet the Director Modal) -->
+      <button type="button" onclick="openDirectorModal()" class="flex items-center gap-3 group focus:outline-none text-start">
+        <div class="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-gold/70 group-hover:ring-gold transition-all shrink-0">
+          <img
+            src="130767.jpg"
+            alt="Mina Zakher"
+            class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
+            onerror="this.src='https://placehold.co/120x120/111115/D4AF37?text=MZ'"
+          >
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-obsidian"></span>
+        </div>
+        <div class="hidden sm:block">
+          <p class="font-display font-bold text-sm uppercase tracking-tight leading-none group-hover:text-gold transition-colors" data-i18n="brandName">MINA ZAKHER</p>
+          <p class="text-[10px] uppercase tracking-[0.18em] text-zinc-500 dark:text-muted mt-1 leading-none" data-i18n="brandRole">Creative Director • DXB</p>
+        </div>
+      </button>
+
+      <!-- Minimal Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em]">
+        <a href="#work" class="hover:text-gold transition-colors" data-i18n="navWork">Work</a>
+        <a href="#pillars" class="hover:text-gold transition-colors" data-i18n="navPillars">Services</a>
+        <a href="#contact" class="hover:text-gold transition-colors" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <!-- Controls: EN/AR Toggle + Dark/Light Toggle -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="langToggle" onclick="toggleLanguage()" class="px-3.5 py-2 rounded-full text-[11px] font-bold border border-black/15 dark:border-white/15 hover:border-gold hover:text-gold transition-colors">
+          العربية
+        </button>
+        <button type="button" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme" class="w-9 h-9 rounded-full flex items-center justify-center border border-black/15 dark:border-white/15 hover:border-gold hover:text-gold transition-colors">
+          <i class="fa-solid fa-sun hidden dark:inline text-xs"></i>
+          <i class="fa-solid fa-moon inline dark:hidden text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. FULL-BLEED 100vh HERO STAGE
+       ========================================================= -->
+  <section class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-obsidian text-inkDark pt-24">
+    <!-- Looping Background Video + Gradient Overlay -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <div class="aura absolute -top-[20%] -left-[15%] w-[75vw] h-[75vw] rounded-full bg-gradient-to-br from-gold/20 via-amber-800/15 to-transparent blur-3xl"></div>
+      <div class="aura absolute -bottom-[20%] -right-[15%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-tl from-zinc-700/30 via-amber-950/20 to-transparent blur-3xl" style="animation-delay: -7s;"></div>
+      <video
+        id="heroVideo"
+        class="absolute inset-0 w-full h-full object-cover opacity-55"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="cover.jpg"
+        src="cover.mp4"
+      ></video>
+      <!-- Sharp Obsidian Gradient Overlays -->
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-obsidian/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-transparent to-obsidian/50"></div>
+    </div>
+
+    <!-- Editorial Hero Content -->
+    <div class="relative z-10 flex-1 flex items-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="max-w-5xl">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-sm mb-7">
+          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-200" data-i18n="heroBadge">Dubai • 13+ Years Directing &amp; Cinematography</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[5.25rem] xl:text-[6.25rem] leading-[0.96] tracking-[-0.03em] mb-7" data-i18n="heroHeadline">
+          Directing visuals that move <span class="text-gold">Dubai's brands.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg lg:text-xl text-zinc-300 max-w-2xl leading-relaxed mb-10 font-light" data-i18n="heroSub">
+          Cinema-grade creative direction, luxury commercial campaigns, and human-first documentaries crafted for agencies and flagship brands across MENA.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="button" onclick="openShowreelModal()" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gold text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-amber-300 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-gold/25">
+            <i class="fa-solid fa-play"></i>
+            <span data-i18n="btnShowreel">Watch Showreel</span>
+          </button>
+
+          <button type="button" onclick="openDirectorModal()" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all">
+            <img
+              src="130767.jpg"
+              alt="Mina Zakher"
+              class="w-7 h-7 rounded-full object-cover object-top ring-1 ring-gold"
+              onerror="this.src='https://placehold.co/64x64/111115/D4AF37?text=MZ'"
+            >
+            <span data-i18n="btnMeetDirector">Meet the Director</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Cue & Key Metrics -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+      <div class="flex flex-wrap gap-8 sm:gap-12">
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-extrabold text-gold">13+</p>
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400" data-i18n="statYears">Years Directing</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">800+</p>
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400" data-i18n="statAssets">Assets Delivered</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-extrabold text-white">DXB</p>
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400" data-i18n="statBase">Dubai • MENA</p>
+        </div>
+      </div>
+
+      <a href="#work" class="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-300 hover:text-gold transition-colors">
+        <span data-i18n="scrollCue">Scroll to explore</span>
+        <i class="fa-solid fa-arrow-down text-gold animate-bounce"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. INFINITE GOLD MARQUEE STRIP
+       ========================================================= -->
+  <div class="marquee-wrapper overflow-hidden py-5 bg-gold text-obsidian border-y border-obsidian/20 select-none">
+    <div class="marquee-track font-display font-extrabold text-sm sm:text-base uppercase tracking-[0.18em]">
+      <div class="flex items-center gap-8 px-4">
+        <span>CREATIVE DIRECTION</span><span>•</span>
+        <span>CINEMATOGRAPHY</span><span>•</span>
+        <span>COMMERCIALS</span><span>•</span>
+        <span>DOCUMENTARY</span><span>•</span>
+        <span>DUBAI</span><span>•</span>
+        <span>CREATIVE DIRECTION</span><span>•</span>
+        <span>CINEMATOGRAPHY</span><span>•</span>
+        <span>COMMERCIALS</span><span>•</span>
+        <span>DOCUMENTARY</span><span>•</span>
+        <span>DUBAI</span><span>•</span>
+      </div>
+      <div class="flex items-center gap-8 px-4" aria-hidden="true">
+        <span>CREATIVE DIRECTION</span><span>•</span>
+        <span>CINEMATOGRAPHY</span><span>•</span>
+        <span>COMMERCIALS</span><span>•</span>
+        <span>DOCUMENTARY</span><span>•</span>
+        <span>DUBAI</span><span>•</span>
+        <span>CREATIVE DIRECTION</span><span>•</span>
+        <span>CINEMATOGRAPHY</span><span>•</span>
+        <span>COMMERCIALS</span><span>•</span>
+        <span>DOCUMENTARY</span><span>•</span>
+        <span>DUBAI</span><span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. CLICKABLE CASE STUDIES GRID (6 PROJECTS)
+       ========================================================= -->
+  <section id="work" class="py-24 sm:py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold mb-3" data-i18n="workEyebrow">Selected Case Studies</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.02]" data-i18n="workTitle">
+          Proof in every frame.
+        </h2>
+      </div>
+      <p class="text-sm text-zinc-500 dark:text-muted max-w-sm" data-i18n="workSub">
+        Click any project to open the full director's breakdown, Vimeo film player, and Behance verification link.
+      </p>
+    </div>
+
+    <!-- Rendered dynamically from PROJECTS array -->
+    <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"></div>
+  </section>
+
+  <!-- =========================================================
+       4. "WHAT I DO" 3-COLUMN SERVICE PILLARS
+       ========================================================= -->
+  <section id="pillars" class="py-24 sm:py-32 bg-white dark:bg-surface border-y border-black/10 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-16">
+        <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold mb-3" data-i18n="pillarsEyebrow">What I Do</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.05]" data-i18n="pillarsTitle">
+          Three pillars built for modern brands.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Pillar 01 -->
+        <div class="group p-8 rounded-3xl bg-black/[0.02] dark:bg-obsidian border border-black/10 dark:border-white/10 hover:border-gold/70 transition-all duration-300">
+          <p class="font-display text-4xl font-extrabold text-gold/40 group-hover:text-gold transition-colors mb-6">01</p>
+          <h3 class="font-display text-2xl font-bold tracking-tight mb-4" data-i18n="p1Title">Creative Direction &amp; Filming</h3>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-muted leading-relaxed" data-i18n="p1Desc">
+            Treatments, visual worlds, casting, on-set leadership, and cinema-grade ARRI/Sony cinematography tailored for flagship brand launches.
+          </p>
+        </div>
+
+        <!-- Pillar 02 -->
+        <div class="group p-8 rounded-3xl bg-black/[0.02] dark:bg-obsidian border border-black/10 dark:border-white/10 hover:border-gold/70 transition-all duration-300">
+          <p class="font-display text-4xl font-extrabold text-gold/40 group-hover:text-gold transition-colors mb-6">02</p>
+          <h3 class="font-display text-2xl font-bold tracking-tight mb-4" data-i18n="p2Title">Commercial &amp; Social Campaigns</h3>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-muted leading-relaxed" data-i18n="p2Desc">
+            High-volume, scroll-stopping ad production built for performance across GCC retail, hospitality, luxury jewelry, and digital screens.
+          </p>
+        </div>
+
+        <!-- Pillar 03 -->
+        <div class="group p-8 rounded-3xl bg-black/[0.02] dark:bg-obsidian border border-black/10 dark:border-white/10 hover:border-gold/70 transition-all duration-300">
+          <p class="font-display text-4xl font-extrabold text-gold/40 group-hover:text-gold transition-colors mb-6">03</p>
+          <h3 class="font-display text-2xl font-bold tracking-tight mb-4" data-i18n="p3Title">Documentary &amp; Post-Production</h3>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-muted leading-relaxed" data-i18n="p3Desc">
+            Human-first storytelling supported by razor-sharp editorial pacing, bespoke sound design, and theatrical color grading.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. BOLD AGENCY-STYLE DUBAI FOOTER
+       ========================================================= -->
+  <footer id="contact" class="py-24 sm:py-32 bg-obsidian text-inkDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <div class="lg:col-span-8">
+          <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold mb-4" data-i18n="footerEyebrow">Next Campaign Starts Here</p>
+          <h2 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-[6.5rem] leading-[0.92] tracking-[-0.04em] mb-10" data-i18n="footerHeadline">
+            Let's Talk<span class="text-gold">.</span>
+          </h2>
+          <div class="flex flex-wrap gap-4">
+            <a href="mailto:contact@minazakher.com" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gold text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-amber-300 transition-colors">
+              <i class="fa-solid fa-envelope"></i>
+              <span>contact@minazakher.com</span>
+            </a>
+            <a href="https://wa.me/971500000000" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-display font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-emerald-500/25 transition-colors">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>WhatsApp Dubai</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 lg:text-end space-y-5">
+          <div class="inline-flex items-center gap-2 text-sm text-zinc-400">
+            <i class="fa-solid fa-location-dot text-gold"></i>
+            <span data-i18n="footerLoc">Dubai, United Arab Emirates</span>
+          </div>
+          <div class="flex lg:justify-end gap-3 pt-1">
+            <a href="https://www.behance.net/" target="_blank" rel="noopener" aria-label="Behance" class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"><i class="fa-brands fa-behance"></i></a>
+            <a href="https://vimeo.com/" target="_blank" rel="noopener" aria-label="Vimeo" class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"><i class="fa-brands fa-vimeo-v"></i></a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 rounded-full border border-white/15 flex items-center justify-center hover:border-gold hover:text-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+          <p class="text-xs text-zinc-500 pt-2">© <span id="year"></span> Mina Zakher. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: INTERACTIVE CASE STUDY MODAL
+       ========================================================= -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-lg" onclick="handleBackdropClick(event, 'caseModal')">
+    <div class="modal-enter relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-surface border border-black/10 dark:border-white/15 shadow-2xl">
+      <div class="sticky top-0 z-20 flex items-center justify-between px-6 sm:px-8 py-4 bg-white/95 dark:bg-surface/95 backdrop-blur-md border-b border-black/10 dark:border-white/10">
+        <span id="caseModalBadge" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] bg-gold/15 text-gold border border-gold/30"></span>
+        <button type="button" onclick="closeCaseModal()" aria-label="Close Case Study" class="w-10 h-10 rounded-full bg-black/10 dark:bg-white/10 hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+      <div id="caseModalBody" class="p-6 sm:p-10 space-y-8"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: "MEET THE DIRECTOR" (130767.jpg)
+       ========================================================= -->
+  <div id="directorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-lg" onclick="handleBackdropClick(event, 'directorModal')">
+    <div class="modal-enter relative w-full max-w-3xl rounded-3xl bg-white dark:bg-surface border border-black/10 dark:border-white/15 overflow-hidden shadow-2xl">
+      <button type="button" onclick="closeDirectorModal()" aria-label="Close" class="absolute top-4 end-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-gold hover:text-obsidian flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-5 bg-obsidian min-h-[280px] relative">
+          <img
+            src="130767.jpg"
+            alt="Mina Zakher — Creative Director"
+            class="w-full h-full object-cover object-top"
+            onerror="this.src='https://placehold.co/600x780/111115/D4AF37?text=Mina+Zakher'"
+          >
+        </div>
+        <div class="md:col-span-7 p-6 sm:p-9 flex flex-col justify-center">
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold mb-2" data-i18n="dirEyebrow">The Director</p>
+          <h3 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mb-1">Mina Zakher</h3>
+          <p class="text-xs uppercase tracking-[0.18em] text-zinc-500 dark:text-muted mb-5" data-i18n="dirRole">Creative Director • Filmmaker • Cinematographer</p>
+          <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 mb-6" data-i18n="dirBio">
+            With 13+ years directing and shooting across Dubai and MENA, Mina merges cinema-grade visual craft with sharp commercial execution. From humanitarian documentaries for UNHCR and UN Women to luxury jewelry and high-volume brand campaigns, every frame is engineered to command attention.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="https://wa.me/971500000000" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="mailto:contact@minazakher.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black/20 dark:border-white/20 text-xs font-bold uppercase tracking-wider hover:border-gold hover:text-gold transition-colors">
+              <i class="fa-solid fa-envelope"></i> Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: SHOWREEL LIGHTBOX
+       ========================================================= -->
+  <div id="reelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-xl" onclick="handleBackdropClick(event, 'reelModal')">
+    <div class="modal-enter relative w-full max-w-5xl">
+      <button type="button" onclick="closeShowreelModal()" class="absolute -top-11 end-0 text-white hover:text-gold text-xs font-bold uppercase tracking-[0.2em] flex items-center gap-2">
+        <span data-i18n="btnClose">Close</span> <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+      <div class="aspect-video w-full rounded-2xl overflow-hidden bg-surface border border-white/15 shadow-2xl">
+        <video class="w-full h-full object-cover" controls playsinline poster="cover.jpg" src="cover.mp4"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: PROJECTS CONFIG & INTERACTIVE LOGIC
+       ========================================================= -->
+  <script>
+    /* =====================================================================
+       EASY EDIT: Paste your real Vimeo IDs, Behance URLs, poster images,
+       and optional hoverVideo (.mp4) URLs right inside PROJECTS below.
+       ===================================================================== */
+    const PROJECTS = [
+      {
+        id: 'the-final-move',
+        title: { en: 'The Final Move', ar: 'النقلة الأخيرة' },
+        category: { en: 'Documentary', ar: 'وثائقي' },
+        year: '2021–2025',
+        poster: 'https://placehold.co/800x600/18181B/D4AF37?text=The+Final+Move',
+        hoverVideo: '', // Optional silent looping clip URL, e.g. 'previews/final-move.mp4'
+        vimeoId: '',    // Numeric Vimeo ID, e.g. '76979871'
+        behanceUrl: '', // Full Behance project URL, e.g. 'https://www.behance.net/gallery/...'
+        brief: {
+          en: 'Document an intimate, human-centered story of transformation, place, and quiet resilience inside a historic neighborhood.',
+          ar: 'توثيق إنساني قريب لرحلة التحول والصمود الشخصي داخل أحد الأحياء العريقة.'
+        },
+        direction: {
+          en: 'Available-light cinematography and observational pacing designed to preserve authenticity and emotional weight in every frame.',
+          ar: 'تصوير سينمائي بالإضاءة الطبيعية وإيقاع بصري متزن يحافظ على صدق المشاعر.'
+        },
+        impact: {
+          en: 'Achieved a landmark 4-year screening run in Masr El Gedida, establishing signature documentary credibility across regional audiences.',
+          ar: 'حقق عرضاً مستمراً لمدة 4 سنوات في مصر الجديدة، ليصبح علامة فارقة في السينما الوثائقية.'
+        }
+      },
+      {
+        id: 'al-agha-restaurant',
+        title: { en: 'Al Agha Restaurant', ar: 'مطعم الآغا' },
+        category: { en: 'Commercial', ar: 'إعلانات' },
+        year: '2023–2025',
+        poster: 'https://placehold.co/800x600/271414/D4AF37?text=Al+Agha+Restaurant',
+        hoverVideo: '',
+        vimeoId: '',
+        behanceUrl: '',
+        brief: {
+          en: 'Transform a beloved hospitality brand into a relentless visual powerhouse capable of winning attention on mobile feeds every day.',
+          ar: 'تحويل علامة ضيافة رائدة إلى قوة بصرية يومية تجذب الأنظار على منصات التواصل.'
+        },
+        direction: {
+          en: 'High-speed motion control, razor-sharp steam and texture lighting, and punchy editorial rhythms built for instant viewer retention.',
+          ar: 'حركة كاميرا سريعة، إضاءة تبرز أدق التفاصيل، وإيقاع مونتاج خاطف للانتباه.'
+        },
+        impact: {
+          en: 'Delivered 800+ multi-format commercial assets sustaining year-round ad performance and branch footfall.',
+          ar: 'إنتاج وتسليم أكثر من 800 مادة إعلانية دعمت الأداء التسويقي على مدار العام.'
+        }
+      },
+      {
+        id: 'navy-tailor',
+        title: { en: 'Navy Tailor', ar: 'نيفي تيلور' },
+        category: { en: 'Fashion & Luxury', ar: 'أزياء وفخامة' },
+        year: '2024',
+        poster: 'https://placehold.co/800x600/101828/D4AF37?text=Navy+Tailor',
+        hoverVideo: '',
+        vimeoId: '',
+        behanceUrl: '',
+        brief: {
+          en: 'Position bespoke menswear tailoring with the quiet confidence and sharp geometry of an international luxury fashion house.',
+          ar: 'إبراز أناقة التفصيل الرجالي الفاخر بجمالية تحاكي دور الأزياء العالمية.'
+        },
+        direction: {
+          en: 'Architectural studio framing, slow-motion textile choreography, and moody dark-cinema color toning.',
+          ar: 'تكوين معماري داخل الاستوديو ولقطات بطيئة لحركة الأقمشة بتدرج لوني داكن.'
+        },
+        impact: {
+          en: 'Anchored showroom displays, website hero loops, and luxury paid social acquisition campaigns.',
+          ar: 'أصبح الواجهة الرئيسية لصالات العرض والموقع الإلكتروني والحملات الممولة.'
+        }
+      },
+      {
+        id: 'faze-group-campaign',
+        title: { en: 'Faze Group Campaign', ar: 'حملة مجموعة فايز' },
+        category: { en: 'Branded Content', ar: 'محتوى علامات' },
+        year: '2024',
+        poster: 'https://placehold.co/800x600/16132B/D4AF37?text=Faze+Group',
+        hoverVideo: '',
+        vimeoId: '',
+        behanceUrl: '',
+        brief: {
+          en: 'Build a unified visual engine capable of delivering localized branded storytelling simultaneously across diverse regional markets.',
+          ar: 'بناء منظومة بصرية موحدة قادرة على إنتاج محتوى مخصص لأسواق إقليمية متعددة.'
+        },
+        direction: {
+          en: 'Modular production planning with distinct lighting setups per market, maintaining strict brand coherence at scale.',
+          ar: 'تخطيط إنتاجي مرن بإعدادات إضاءة مخصصة لكل سوق مع الحفاظ على وحدة الهوية البصرية.'
+        },
+        impact: {
+          en: 'Streamlined end-to-end delivery of multi-market campaign films and social formats driving strong MENA recall.',
+          ar: 'تسليم سلس لعشرات الأفلام والمقاسات الإعلانية مما عزز حضور العلامة في المنطقة.'
+        }
+      },
+      {
+        id: 'al-romaizan-jewelry',
+        title: { en: 'Al Romaizan Jewelry', ar: 'الرميزان للذهب والمجوهرات' },
+        category: { en: 'Luxury Commercial', ar: 'مجوهرات فاخرة' },
+        year: '2025',
+        poster: 'https://placehold.co/800x600/241C0F/D4AF37?text=Al+Romaizan+Jewelry',
+        hoverVideo: '',
+        vimeoId: '',
+        behanceUrl: '',
+        brief: {
+          en: 'Reinterpret traditional gold and diamond craftsmanship into a modern, cinema-grade campaign tailored for GCC luxury buyers.',
+          ar: 'إعادة تقديم حرفية الذهب والألماس في حملة سينمائية عصرية تخاطب جمهور الفخامة في الخليج.'
+        },
+        direction: {
+          en: 'Sculptural studio lighting, macro lens choreography, and warm champagne grading engineered to make every facet shimmer.',
+          ar: 'إضاءة استوديو نحتية، عدسات ماكرو دقيقة، وتلوين سينمائي دافئ يبرز بريق كل قطعة.'
+        },
+        impact: {
+          en: 'Delivered hero theatrical spots alongside high-performing vertical cutdowns for retail screens and social channels.',
+          ar: 'تسليم الأفلام الرئيسية ونسخ السوشيال ميديا عبر شاشات المتاجر والمنصات الرقمية.'
+        }
+      },
+      {
+        id: 'unhcr-un-women',
+        title: { en: 'UNHCR / UN Women', ar: 'المفوضية السامية / هيئة الأمم المتحدة للمرأة' },
+        category: { en: 'Documentary', ar: 'وثائقي' },
+        year: '2023',
+        poster: 'https://placehold.co/800x600/0F2429/D4AF37?text=UNHCR+%2F+UN+Women',
+        hoverVideo: '',
+        vimeoId: '',
+        behanceUrl: '',
+        brief: {
+          en: 'Amplify real stories of resilience, dignity, and women’s leadership for international humanitarian stakeholders and public advocacy.',
+          ar: 'تسليط الضوء على قصص حقيقية للصمود وقيادة المرأة أمام جمهور ومؤسسات دولية.'
+        },
+        direction: {
+          en: 'Respectful, dignified portrait framing paired with intimate audio storytelling to honor every subject’s voice.',
+          ar: 'تصوير بورتريه يحترم كرامة المتحدثات مع هندسة صوتية قريبة تبرز قوة رسالتهن.'
+        },
+        impact: {
+          en: 'Featured across regional digital channels, awareness summits, and institutional impact reports.',
+          ar: 'تم عرضه عبر المنصات الإقليمية والقمم الدولية وتقارير الأثر المؤسسي.'
+        }
+      }
+    ];
+
+    /* =====================================================================
+       UI TRANSLATIONS DICTIONARY (EN / AR)
+       ===================================================================== */
+    const I18N = {
+      en: {
+        brandName: 'MINA ZAKHER',
+        brandRole: 'Creative Director • DXB',
+        navWork: 'Work',
+        navPillars: 'Services',
+        navContact: 'Contact',
+        heroBadge: 'Dubai • 13+ Years Directing &amp; Cinematography',
+        heroHeadline: 'Directing visuals that move <span class="text-gold">Dubai\'s brands.</span>',
+        heroSub: 'Cinema-grade creative direction, luxury commercial campaigns, and human-first documentaries crafted for agencies and flagship brands across MENA.',
+        btnShowreel: 'Watch Showreel',
+        btnMeetDirector: 'Meet the Director',
+        statYears: 'Years Directing',
+        statAssets: 'Assets Delivered',
+        statBase: 'Dubai • MENA',
+        scrollCue: 'Scroll to explore',
+        workEyebrow: 'Selected Case Studies',
+        workTitle: 'Proof in every frame.',
+        workSub: 'Click any project to open the full director\'s breakdown, Vimeo film player, and Behance verification link.',
+        pillarsEyebrow: 'What I Do',
+        pillarsTitle: 'Three pillars built for modern brands.',
+        p1Title: 'Creative Direction &amp; Filming',
+        p1Desc: 'Treatments, visual worlds, casting, on-set leadership, and cinema-grade ARRI/Sony cinematography tailored for flagship brand launches.',
+        p2Title: 'Commercial &amp; Social Campaigns',
+        p2Desc: 'High-volume, scroll-stopping ad production built for performance across GCC retail, hospitality, luxury jewelry, and digital screens.',
+        p3Title: 'Documentary &amp; Post-Production',
+        p3Desc: 'Human-first storytelling supported by razor-sharp editorial pacing, bespoke sound design, and theatrical color grading.',
+        footerEyebrow: 'Next Campaign Starts Here',
+        footerHeadline: 'Let\'s Talk<span class="text-gold">.</span>',
+        footerLoc: 'Dubai, United Arab Emirates',
+        dirEyebrow: 'The Director',
+        dirRole: 'Creative Director • Filmmaker • Cinematographer',
+        dirBio: 'With 13+ years directing and shooting across Dubai and MENA, Mina merges cinema-grade visual craft with sharp commercial execution. From humanitarian documentaries for UNHCR and UN Women to luxury jewelry and high-volume brand campaigns, every frame is engineered to command attention.',
+        btnClose: 'Close',
+        viewCase: 'Open Case Study',
+        lblBrief: '01 / The Brief',
+        lblDirection: '02 / The Direction',
+        lblImpact: '03 / Production Scale &amp; Impact',
+        lblBehance: 'View on Behance',
+        lblNextProject: 'Next Project →',
+        lblVimeoPlaceholder: 'Add a numeric Vimeo ID in the PROJECTS array to activate live playback.'
+      },
+      ar: {
+        brandName: 'مينا زاخر',
+        brandRole: 'مخرج إبداعي • دبي',
+        navWork: 'الأعمال',
+        navPillars: 'الخدمات',
+        navContact: 'تواصل',
+        heroBadge: 'دبي • +13 عاماً في الإخراج والتصوير السينمائي',
+        heroHeadline: 'إخراج بصري يحرّك <span class="text-gold">علامات دبي.</span>',
+        heroSub: 'إخراج إبداعي بمستوى سينمائي، حملات تجارية فاخرة، وأفلام وثائقية إنسانية مصممة للوكالات والعلامات الرائدة في المنطقة.',
+        btnShowreel: 'شاهد الريل',
+        btnMeetDirector: 'تعرف على المخرج',
+        statYears: 'سنوات خبرة',
+        statAssets: 'مادة إعلانية',
+        statBase: 'دبي • المنطقة',
+        scrollCue: 'مرر للاستكشاف',
+        workEyebrow: 'دراسات حالة مختارة',
+        workTitle: 'الأثر في كل لقطة.',
+        workSub: 'اضغط على أي مشروع لفتح التفاصيل الكاملة ومشغل Vimeo ورابط التحقق على Behance.',
+        pillarsEyebrow: 'ماذا أقدم',
+        pillarsTitle: 'ثلاث ركائز للعلامات الحديثة.',
+        p1Title: 'الإخراج الإبداعي والتصوير',
+        p1Desc: 'تطوير الأفكار، المعالجات، قيادة مواقع التصوير، وتصوير سينمائي بكاميرات ARRI و Sony.',
+        p2Title: 'الحملات الإعلانية والسوشيال ميديا',
+        p2Desc: 'إنتاج إعلاني عالي الكثافة مخصص للأداء عبر قطاعات التجزئة والضيافة والمجوهرات في الخليج.',
+        p3Title: 'الأفلام الوثائقية وما بعد الإنتاج',
+        p3Desc: 'سرد بصري إنساني مدعوم بإيقاع مونتاج حاد وتلوين سينمائي احترافي.',
+        footerEyebrow: 'حملتك القادمة تبدأ هنا',
+        footerHeadline: 'لنتحدث<span class="text-gold">.</span>',
+        footerLoc: 'دبي، الإمارات العربية المتحدة',
+        dirEyebrow: 'المخرج',
+        dirRole: 'مخرج إبداعي • صانع أفلام • مدير تصوير',
+        dirBio: 'بخبرة تتجاوز 13 عاماً في الإخراج والتصوير في دبي والشرق الأوسط، يجمع مينا بين الحرفية السينمائية والتنفيذ التجاري الدقيق.',
+        btnClose: 'إغلاق',
+        viewCase: 'عرض دراسة الحالة',
+        lblBrief: '01 / الموجز',
+        lblDirection: '02 / الرؤية الإخراجية',
+        lblImpact: '03 / حجم الإنتاج والأثر',
+        lblBehance: 'عرض على Behance',
+        lblNextProject: 'المشروع التالي ←',
+        lblVimeoPlaceholder: 'أضف رقم فيديو Vimeo داخل مصفوفة PROJECTS لتفعيل التشغيل المباشر.'
+      }
+    };
+
+    let currentLang = 'en';
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Load Persistent Theme Preference
+    if (localStorage.getItem('mz_theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('mz_theme', isDark ? 'dark' : 'light');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = currentLang === 'en' ? 'العربية' : 'EN';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) {
+          el.innerHTML = I18N[currentLang][key];
+        }
+      });
+
+      renderProjects();
+    }
+
+    // Render 6-Project Case Studies Grid
+    function renderProjects() {
+      const grid = document.getElementById('projectGrid');
+      const t = I18N[currentLang];
+
+      grid.innerHTML = PROJECTS.map(p => `
+        <article
+          role="button"
+          tabindex="0"
+          data-video="${p.hoverVideo || ''}"
+          onclick="openCaseStudy('${p.id}')"
+          class="project-card group cursor-pointer rounded-3xl overflow-hidden bg-surface border border-black/10 dark:border-white/10 hover:border-gold/80 transition-all duration-300 shadow-xl hover:-translate-y-1 flex flex-col"
+        >
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-obsidian">
+            <img
+              src="${p.poster}"
+              alt="${p.title[currentLang]}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              onerror="this.src='https://placehold.co/800x600/111115/D4AF37?text=${encodeURIComponent(p.title.en)}'"
+            >
+            ${p.hoverVideo ? `
+              <video
+                class="hover-preview-video absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                muted
+                loop
+                playsinline
+                preload="none"
+                src="${p.hoverVideo}"
+              ></video>
+            ` : ''}
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
+            <span class="absolute top-4 start-4 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.18em] bg-obsidian/70 backdrop-blur-md text-gold border border-gold/30">
+              ${p.category[currentLang]}
+            </span>
+            <span class="absolute top-4 end-4 w-9 h-9 rounded-full bg-obsidian/70 backdrop-blur-md text-white group-hover:bg-gold group-hover:text-obsidian flex items-center justify-center transition-colors">
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between text-inkDark">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400 mb-1.5">${p.year}</p>
+              <h3 class="font-display font-extrabold text-2xl leading-tight group-hover:text-gold transition-colors">
+                ${p.title[currentLang]}
+              </h3>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-[0.18em] text-zinc-300 group-hover:text-gold transition-colors">
+              <span>${t.viewCase}</span>
+              <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // Attach silent hover video preview playback when hoverVideo URL is provided
+      grid.querySelectorAll('.project-card').forEach(card => {
+        const vid = card.querySelector('.hover-preview-video');
+        if (!vid) return;
+        card.addEventListener('mouseenter', () => {
+          vid.play().catch(() => {});
+        });
+        card.addEventListener('mouseleave', () => {
+          vid.pause();
+          vid.currentTime = 0;
+        });
+      });
+    }
+
+    // Open Case Study Modal
+    function openCaseStudy(id) {
+      const idx = PROJECTS.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const p = PROJECTS[idx];
+      const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
+      const t = I18N[currentLang];
+
+      const hasValidVimeo = p.vimeoId && /^\d+$/.test(p.vimeoId.trim());
+      const hasValidBehance = p.behanceUrl && p.behanceUrl.trim().length > 0;
+
+      document.getElementById('caseModalBadge').textContent = `${p.category[currentLang]} • ${p.year}`;
+      document.getElementById('caseModalBody').innerHTML = `
+        <div>
+          <h3 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-tight">${p.title[currentLang]}</h3>
+        </div>
+
+        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-obsidian border border-white/10 relative">
+          ${hasValidVimeo ? `
+            <iframe
+              src="https://player.vimeo.com/video/${p.vimeoId.trim()}?title=0&byline=0&portrait=0&dnt=1"
+              class="w-full h-full"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          ` : `
+            <div class="w-full h-full relative flex flex-col items-center justify-center p-6 text-center">
+              <img src="${p.poster}" alt="${p.title[currentLang]}" class="absolute inset-0 w-full h-full object-cover opacity-30">
+              <div class="relative z-10 max-w-md space-y-3">
+                <div class="w-16 h-16 mx-auto rounded-full bg-gold/20 border border-gold flex items-center justify-center text-gold text-xl">
+                  <i class="fa-brands fa-vimeo-v"></i>
+                </div>
+                <p class="font-display font-bold text-lg text-white">Vimeo Player Ready</p>
+                <p class="text-xs text-zinc-300 leading-relaxed">${t.lblVimeoPlaceholder}</p>
+              </div>
+            </div>
+          `}
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          <div class="p-6 rounded-2xl bg-black/[0.03] dark:bg-obsidian border border-black/10 dark:border-white/10">
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold mb-2">${t.lblBrief}</p>
+            <p class="text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">${p.brief[currentLang]}</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-black/[0.03] dark:bg-obsidian border border-black/10 dark:border-white/10">
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold mb-2">${t.lblDirection}</p>
+            <p class="text-sm sm:text-base leading-relaxed text-zinc-700 dark:text-zinc-300">${p.direction[currentLang]}</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-gold/10 border border-gold/30">
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-gold mb-2">${t.lblImpact}</p>
+            <p class="text-sm sm:text-base leading-relaxed font-medium">${p.impact[currentLang]}</p>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+          <a
+            href="${hasValidBehance ? p.behanceUrl : 'https://www.behance.net/'}"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-black/20 dark:border-white/20 hover:border-gold hover:text-gold text-xs font-bold uppercase tracking-wider transition-colors"
+          >
+            <i class="fa-brands fa-behance text-sm"></i>
+            <span>${t.lblBehance}</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="openCaseStudy('${nextProject.id}')"
+            class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gold text-obsidian font-display font-bold text-xs uppercase tracking-wider hover:bg-amber-300 transition-colors"
+          >
+            <span>${t.lblNextProject}</span>
+          </button>
+        </div>
+      `;
+
+      const modal = document.getElementById('caseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('caseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      document.getElementById('caseModalBody').innerHTML = '';
+    }
+
+    function openDirectorModal() {
+      const modal = document.getElementById('directorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDirectorModal() {
+      const modal = document.getElementById('directorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openShowreelModal() {
+      const modal = document.getElementById('reelModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeShowreelModal() {
+      const modal = document.getElementById('reelModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        if (modalId === 'caseModal') closeCaseModal();
+        if (modalId === 'directorModal') closeDirectorModal();
+        if (modalId === 'reelModal') closeShowreelModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCaseModal();
+        closeDirectorModal();
+        closeShowreelModal();
+      }
+    });
+
+    // Initial Render
+    renderProjects();
+  </script>
+</body>
+</html>
+```
